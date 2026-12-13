@@ -1,0 +1,296 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=0.95in,top=0.85in,footskip=0.45in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{bm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% ---- author block: change these three lines to rebrand the paper ----
+\newcommand{\authorname}{Jimmy Edgar}
+\newcommand{\authoraffil}{Independent Researcher, Department of Applied Inches}
+\newcommand{\footerline}{@jimmyedgar $\cdot$ Working Paper No.\ $6'0''$}
+% ----------------------------------------------------------------------
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\ttfamily \footerline}
+\fancyfoot[R]{\small \thepage}
+
+\captionsetup{font=small,labelfont=bf}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prediction}[theorem]{Prediction}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ft}[2]{\ensuremath{#1'#2''}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+
+\title{\vspace{-1.2cm}\Large On the Hyperinflation of Self-Reported Height on Dating Platforms: A Monetary Policy Approach to Why \ft{6}{0} Is the New \ft{5}{10}}
+\author{\authorname\\[2pt]\normalsize \authoraffil}
+\date{November 29, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+\noindent Self-reported height on dating platforms is a fiat currency: issued by the holder, backed by nothing, and accepted at a discount everyone has learned to apply. We model men who post a reported height, viewers who deflate it by expected inflation, and lies that are costly only when checked against a door frame. Under full verification the unique equilibrium inflation is $\pi^\star=\beta/\kappa$, which we calibrate to two inches: \ft{6}{0} is the new \ft{5}{10}. Everyone lies, no one is fooled, and the honest man is perceived as two inches shorter than he is. A six-foot search filter makes $26.1\%$ of men exactly six feet tall, makes the median man six feet tall, and leaves nobody \ft{5}{11}. With verification probability $q<1$ the fixed point rises to $\beta/(q\kappa)$; at $q=0$ no equilibrium exists, and the man of average height reports \ft{6}{4} by 2031. No verification regime brings inflation below two inches: the two-inch lie is structural.
+\end{abstract}
+
+\section{The Height Market}
+
+\begin{definition}[Height market]\label{def:market}
+A continuum of men has true heights $h\sim\mathcal N(\mu,\sigma^2)$, with $\mu=69$ in (\ft{5}{9}) and $\sigma=3$ in, following the CDC reference data \cite{fryar2021}. Each man posts a \emph{reported height} $r\in\mathbb R$. Viewers do not observe $h$; they observe $r$ and form a \emph{perceived height}
+\begin{equation}\label{eq:perceived}
+  p \;=\; r-\pi^e ,
+\end{equation}
+where $\pi^e$ is the market's expected \emph{height inflation}. The realised inflation of a man is $\pi=r-h$.
+\end{definition}
+
+A man values perceived height linearly at rate $\beta>0$ \cite{hitsch2010,stulp2013} and pays a quadratic cost for lying. With probability $q\in[0,1]$ the lie is checked against the truth (he is photographed next to a door frame, or he is met in person); otherwise it is checked only against the social norm $\pi^e$. His payoff is
+\begin{equation}\label{eq:payoff}
+  U(r;h) \;=\; \beta\,(r-\pi^e) \;+\; B\,\one\{r\ge T\} \;-\; \frac{\kappa}{2}\Big[\,q\,(r-h)^2 + (1-q)\,(r-h-\pi^e)^2\Big],
+\end{equation}
+where $\kappa>0$ is the cost of being caught and $B\ge 0$ is the value of clearing a search filter at $T$. An \emph{equilibrium} is a reporting rule $r(h)$ and an expectation $\pi^e$ such that $r(h)$ maximises \eqref{eq:payoff} and $\pi^e$ equals the realised inflation (rational expectations). Throughout we use the calibration
+\begin{equation}\label{eq:calibration}
+  \beta/\kappa = 2\ \text{in}, \qquad T = 72\ \text{in}\ (\ft{6}{0}), \qquad B=\beta\cdot 1\ \text{in},
+\end{equation}
+matching the roughly two-inch reporting gap documented by Rudder \cite{rudder2010}; clearing the filter is worth one inch of perceived height.
+
+\begin{theorem}[Height inflation; ``\ft{6}{0} is the new \ft{5}{10}'']\label{thm:main}
+Let $q=1$ and $B=0$. The unique equilibrium is
+\[
+  r(h) \;=\; h+\pi^\star, \qquad \pi^\star=\frac{\beta}{\kappa}=2\ \text{in},
+\]
+for every man. In particular a man of true height \ft{5}{10} reports \ft{6}{0}. Moreover perceived height equals true height, $p=h$, for every man.
+\end{theorem}
+
+\begin{proof}
+With $q=1$, $U$ is strictly concave in $r$ with $\partial^2U/\partial r^2=-\kappa$, and the first-order condition $\beta-\kappa(r-h)=0$ gives $r=h+\beta/\kappa$, independent of $\pi^e$. Every man therefore inflates by the same $\beta/\kappa$, so rational expectations force $\pi^e=\beta/\kappa$, and \eqref{eq:perceived} gives $p=h+\beta/\kappa-\beta/\kappa=h$. Under \eqref{eq:calibration}, $70+2=72$ in.
+\end{proof}
+
+\begin{corollary}[Futility]\label{cor:futility}
+In equilibrium every man lies, nobody is fooled, and each man pays a deadweight cost $\kappa(\pi^\star)^2/2=\beta^2/(2\kappa)$, the value of one inch of perceived height, for nothing. A man who deviates to honesty, $r=h$, is perceived as $p=h-2$ in: an honest \ft{5}{11} is read as \ft{5}{9}.
+\end{corollary}
+
+\begin{proof}
+Substitute $r=h+\pi^\star$ into the cost term of \eqref{eq:payoff}, and $r=h$, $\pi^e=\pi^\star$ into \eqref{eq:perceived}.
+\end{proof}
+
+\noindent Corollary~\ref{cor:futility} is a prisoner's dilemma in the sense of signal jamming \cite{holmstrom1999,spence1973}: the lie is individually optimal because honesty is punished, and collectively worthless because everyone discounts it. Figure~\ref{fig:spiral} shows the mechanism.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=2.6cm,
+  st/.style={circle,draw,thick,minimum size=1.15cm,font=\sffamily},
+  ar/.style={-{Stealth[length=2.4mm]},thick},
+  lab/.style={font=\footnotesize,fill=white,inner sep=1.5pt}]
+  \node[st] (H) {$h$};
+  \node[st,right=of H] (R) {$r$};
+  \node[st,right=of R] (P) {$p$};
+  \node[st,below=1.6cm of R,fill=red!8] (E) {$\pi^e$};
+  \draw[ar] (H) -- node[lab,above]{$+\,\pi$ (lie)} (R);
+  \draw[ar] (R) -- node[lab,above]{$-\,\pi^e$ (discount)} (P);
+  \draw[ar] (R) to[bend left=20] node[lab,right]{learn} (E);
+  \draw[ar] (E) to[bend left=20] node[lab,left]{norm} (R);
+  \draw[ar] (E) -- node[lab,below right]{deflate} (P);
+  \node[font=\footnotesize,below=0.15cm of H] {true};
+  \node[font=\footnotesize,below=0.15cm of P] {perceived};
+\end{tikzpicture}
+\caption{The height-inflation spiral. Men add $\pi$ to true height; viewers deflate reported height by expected inflation $\pi^e$, which is learned from past reports and in turn sets the norm against which the next lie is judged. The loop $r\leftrightarrow\pi^e$ is what makes inflation self-sustaining when $q<1$.}
+\label{fig:spiral}
+\end{figure}
+
+\section{The Six-Foot Filter and the Disappearance of \ft{5}{11}}
+
+Most platforms let users filter by a minimum height, and the round number \ft{6}{0} is the focal threshold. Bunching at kink and notch points is a familiar object in public finance \cite{saez2010,kleven2016}; here the notch is a man's whole romantic future.
+
+\begin{proposition}[Bunching at six feet]\label{prop:bunching}
+Let $q=1$, $B>0$ and define the bunching width $\Delta=\sqrt{2B/\kappa}$. The equilibrium reporting rule is
+\[
+  r(h)=\begin{cases}
+    h+\pi^\star, & h\ge T-\pi^\star,\\[2pt]
+    T, & T-\pi^\star-\Delta\le h< T-\pi^\star,\\[2pt]
+    h+\pi^\star, & h< T-\pi^\star-\Delta .
+  \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+Write $U_0(r)$ for \eqref{eq:payoff} without the filter term. By Theorem~\ref{thm:main}, $U_0$ is maximised at $r_0=h+\pi^\star$ and, being quadratic with curvature $\kappa$, satisfies $U_0(r_0)-U_0(r)=\tfrac{\kappa}{2}(r-r_0)^2$. If $r_0\ge T$ the filter is cleared for free. Otherwise the best report in $\{r\ge T\}$ is $r=T$, and it beats $r_0$ if and only if $B\ge\tfrac{\kappa}{2}(T-r_0)^2$, i.e.\ $T-h-\pi^\star\le\Delta$. Since $q=1$, none of this depends on $\pi^e$.
+\end{proof}
+
+\begin{corollary}[Nobody is \ft{5}{11}]\label{cor:gap}
+No man reports a height in $[T-\Delta,T)$. Under \eqref{eq:calibration}, $\Delta=\sqrt{2\cdot 2\cdot 1}=2$ in, so no man on the platform is \ft{5}{10} or \ft{5}{11}.
+\end{corollary}
+
+\begin{corollary}[The median man is six feet tall]\label{cor:atom}
+The mass of men reporting exactly $T$ is
+\[
+  \Phi\!\left(\tfrac{T-\pi^\star-\mu}{\sigma}\right)-\Phi\!\left(\tfrac{T-\pi^\star-\Delta-\mu}{\sigma}\right)
+  =\Phi\!\left(\tfrac13\right)-\Phi\!\left(-\tfrac13\right)=0.2611 .
+\]
+Every man between \ft{5}{8} and \ft{5}{10} reports \ft{6}{0}. Since this atom spans the quantiles $0.369$ to $0.631$, the median reported height is exactly \ft{6}{0}.
+\end{corollary}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.92\textwidth, height=5.6cm,
+  xmin=59, xmax=81, ymin=0, ymax=0.185,
+  xtick={60,62,...,80},
+  xticklabels={$5'0''$,$5'2''$,$5'4''$,$5'6''$,$5'8''$,$5'10''$,$6'0''$,$6'2''$,$6'4''$,$6'6''$,$6'8''$},
+  ytick=\empty, ylabel={density}, axis lines=left,
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  legend style={font=\footnotesize,draw=none,at={(0.02,0.97)},anchor=north west},legend cell align=left,
+  samples=120]
+  \fill[red!7] (axis cs:70,0) rectangle (axis cs:72,0.185);
+  \node[font=\scriptsize,align=center,red!60!black,fill=red!7,inner sep=1pt] at (axis cs:71,0.166) {nobody is\\$5'10''$ or $5'11''$};
+  \addplot[thick,dashed,gray,domain=59:81] {exp(-(x-69)^2/18)/(3*sqrt(2*pi))};
+  \addlegendentry{true height}
+  \addplot[very thick,blue!70!black,domain=59:70] {exp(-(x-71)^2/18)/(3*sqrt(2*pi))};
+  \addlegendentry{reported height}
+  \addplot[very thick,blue!70!black,domain=72:81,forget plot] {exp(-(x-71)^2/18)/(3*sqrt(2*pi))};
+  \draw[line width=3pt,blue!70!black] (axis cs:72,0) -- (axis cs:72,0.118);
+  \node[font=\scriptsize,anchor=west,align=left] (lbl) at (axis cs:75.6,0.158) {$26.1\%$ of men are\\exactly $6'0''$};
+  \draw[-{Stealth[length=1.6mm]},thin] (lbl.west) -- (axis cs:72.25,0.12);
+\end{axis}
+\end{tikzpicture}
+\caption{Equilibrium distribution of reported height (Proposition~\ref{prop:bunching}) against true height. The reported distribution is the true one shifted right by $\pi^\star=2$ in, with the interval $[5'10'',6'0'')$ emptied into an atom at the six-foot filter. The spike is drawn as a bar; its height is not to scale.}
+\label{fig:bunching}
+\end{figure}
+
+\section{Fiat Height}
+
+Theorem~\ref{thm:main} describes a gold standard: every lie is redeemable against a door frame. Once lying is normal, a man is judged against what everyone else claims, not against the truth, and $q$ falls below one.
+
+\begin{theorem}[Fixed point of height inflation]\label{thm:fixed}
+Let $q\in(0,1]$ and $B=0$. There is a unique equilibrium, with
+\[
+  \pi^\star(q)=\frac{\beta}{q\kappa}.
+\]
+Under adaptive expectations $\pi^e_t=\pi_{t-1}$, inflation evolves as $\pi_t=\beta/\kappa+(1-q)\,\pi_{t-1}$ and converges to $\pi^\star(q)$ from any initial $\pi_0$, with contraction rate $1-q$.
+\end{theorem}
+
+\begin{proof}
+The first-order condition of \eqref{eq:payoff} is $\beta-\kappa\big[q(r-h)+(1-q)(r-h-\pi^e)\big]=0$, so $r-h=\beta/\kappa+(1-q)\pi^e$, identical across men. Rational expectations require $\pi=\beta/\kappa+(1-q)\pi$, whose unique solution is $\beta/(q\kappa)$. Under adaptive expectations the map $f(\pi)=\beta/\kappa+(1-q)\pi$ is affine with slope $1-q\in[0,1)$, hence a contraction, and the Banach fixed-point theorem gives global convergence at rate $1-q$.
+\end{proof}
+
+\begin{corollary}[The two-inch lie is structural]\label{cor:floor}
+$\pi^\star(q)\ge\beta/\kappa=2$ in for every $q\in(0,1]$, with equality if and only if $q=1$. No verification regime brings height inflation below two inches.
+\end{corollary}
+
+\begin{theorem}[Hyperinflation]\label{thm:hyper}
+Let $q=0$ and $\beta>0$. No rational-expectations equilibrium exists. Under adaptive expectations, $\pi_t=\pi_0+t\,\beta/\kappa\to\infty$.
+\end{theorem}
+
+\begin{proof}
+With $q=0$ the first-order condition gives $\pi=\beta/\kappa+\pi^e$; setting $\pi=\pi^e$ requires $\beta/\kappa=0$, a contradiction. Iterating $\pi_t=\beta/\kappa+\pi_{t-1}$ gives the second claim.
+\end{proof}
+
+\begin{remark}
+Strictly, the divergence in Theorem~\ref{thm:hyper} is linear rather than the explosive path studied by Cagan \cite{cagan1956}. We keep the word ``hyperinflation'' because a lie that grows by a fixed amount every period is, if anything, worse: it is predictable, and everyone predicts it.
+\end{remark}
+
+\section{Forecast}
+
+\begin{assumption}[Normalisation shock]\label{ass:shock}
+Until 2026 the market is at the gold-standard equilibrium $\pi=2$ in. In 2026 the share of users who believe that everyone lies about height reaches one, viewers stop checking, and $q=0$ thereafter. Expectations update once per period, and one period is two years, our estimate of the median interval between deleting and reinstalling a dating app.
+\end{assumption}
+
+\begin{prediction}[\ft{6}{4} by 2031]\label{pred:forecast}
+Under Assumption~\ref{ass:shock} and Theorem~\ref{thm:hyper}, the man of average true height \ft{5}{9} reports
+\[
+  r_t \;=\; 69 + 2 + (t-2026)\ \text{in},
+\]
+that is, \ft{5}{11} in 2026, \ft{6}{1} in 2028, and \ft{6}{4} in 2031. He overtakes Robert Wadlow, at 107.1 in the tallest human in recorded history \cite{guinness}, in 2062, and an adult giraffe (about 18 ft) in 2171.
+\end{prediction}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.92\textwidth, height=6cm,
+  xmin=2010, xmax=2040, ymin=68, ymax=84,
+  xtick={2010,2015,...,2040},
+  xticklabel style={/pgf/number format/1000 sep=},
+  ytick={69,71,73,75,77,79,81,83},
+  yticklabels={$5'9''$,$5'11''$,$6'1''$,$6'3''$,$6'5''$,$6'7''$,$6'9''$,$6'11''$},
+  ylabel={reported height of the average man}, axis lines=left,
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  legend style={font=\footnotesize,draw=none,at={(0.02,0.97)},anchor=north west},legend cell align=left,
+  samples=100]
+  \addplot[gray,dashed,domain=2010:2040] {69};
+  \addlegendentry{true height}
+  \addplot[thick,black!60,domain=2010:2040] {71};
+  \addlegendentry{$q=1$ (gold standard)}
+  \addplot[thick,orange!85!black,domain=2026:2040] {69+4-2*0.5^((x-2026)/2)};
+  \addlegendentry{$q=\tfrac12$}
+  \addplot[very thick,red!75!black,domain=2026:2040] {71+(x-2026)};
+  \addlegendentry{$q=0$ (fiat height)}
+  \draw[dotted,thick] (axis cs:2031,68) -- (axis cs:2031,76) -- (axis cs:2010,76);
+  \fill[red!75!black] (axis cs:2031,76) circle (2.2pt);
+  \node[font=\scriptsize,anchor=west] at (axis cs:2031.4,75.4) {$6'4''$ in 2031};
+  \draw[dotted] (axis cs:2026,68) -- (axis cs:2026,71);
+  \node[font=\scriptsize,anchor=south,rotate=90] at (axis cs:2026,69.6) {shock};
+\end{axis}
+\end{tikzpicture}
+\caption{Reported height of a man of true height \ft{5}{9} under the three verification regimes of Section~3, starting from the 2026 normalisation shock. With partial verification ($q=\frac12$) inflation converges to $\beta/(q\kappa)=4$ in, so the average man settles at \ft{6}{1}. With none it never settles.}
+\label{fig:forecast}
+\end{figure}
+
+\section{Optimal Policy of a Central Bank of Height}
+
+Consider a Central Bank of Height (CBH) whose instrument is the verification probability $q$, raised through door-frame photographs (a standard U.S.\ interior door is \ft{6}{8}), reference objects of known length, or meeting in person. By Corollary~\ref{cor:floor} the best it can achieve is the gold standard $q=1$ and an inflation target of two inches. A Taylor rule \cite{taylor1993} of the form $q_t=\min\{1,\ \bar q+\phi(\pi_t-\bar\pi)\}$ with $\phi>0$ stabilises inflation by Theorem~\ref{thm:fixed}, at the cost of making people stand next to doors.
+
+\begin{proposition}[Volcker shock and the dating recession]\label{prop:volcker}
+Suppose the market follows Prediction~\ref{pred:forecast} and at $t_0$ the CBH sets $q=1$ permanently. Then $\pi_{t_0}=2$ in immediately, but perceived height in period $t_0$ is $p=h+2-\pi_{t_0-1}$. If $t_0=2031$, every man is perceived as five inches shorter than he is for one period, and the average man is read as \ft{5}{4} until 2033.
+\end{proposition}
+
+\begin{proof}
+With $q=1$ the report does not depend on $\pi^e$ (Theorem~\ref{thm:main}), so $\pi_{t_0}=\beta/\kappa=2$. Viewers still deflate by $\pi^e_{t_0}=\pi_{t_0-1}$, which in 2031 equals $7$ in, so $p=h+2-7=h-5$. From $t_0+1$ on, $\pi^e=2$ and $p=h$.
+\end{proof}
+
+\begin{remark}[Lucas critique]
+The forecasts above assume that viewers' expectations do not respond to the publication of this paper \cite{lucas1976}. They will, so this paper is itself a monetary shock. We regret nothing.
+\end{remark}
+
+\section{Conclusion}
+
+Reported height behaves like a fiat currency. Under full verification it carries a fixed two-inch inflation that fools nobody and punishes honesty; a six-foot filter makes \ft{5}{11} disappear and the median man exactly six feet tall; and once nobody checks, there is no equilibrium at all. The policy implication is unwelcome but unavoidable: the only path to price stability runs through a door frame. Heels constitute a separate currency, which we leave to future work.
+
+\paragraph{Data and code availability.} None, as is traditional.
+
+\begin{thebibliography}{99}\small
+\bibitem{cagan1956} P.~Cagan. The monetary dynamics of hyperinflation. In M.~Friedman (ed.), \emph{Studies in the Quantity Theory of Money}, University of Chicago Press, 1956.
+\bibitem{fryar2021} C.~D. Fryar, M.~D. Carroll, Q.~Gu, J.~Afful, and C.~L. Ogden. Anthropometric reference data for children and adults: United States, 2015--2018. \emph{Vital and Health Statistics}, Series 3, No.~46, 2021.
+\bibitem{guinness} Guinness World Records. Tallest man ever: Robert Wadlow.
+\bibitem{hitsch2010} G.~J. Hitsch, A.~Horta\c{c}su, and D.~Ariely. What makes you click? Mate preferences in online dating. \emph{Quantitative Marketing and Economics}, 8(4):393--427, 2010.
+\bibitem{holmstrom1999} B.~Holmstr\"om. Managerial incentive problems: A dynamic perspective. \emph{Review of Economic Studies}, 66(1):169--182, 1999.
+\bibitem{kleven2016} H.~J. Kleven. Bunching. \emph{Annual Review of Economics}, 8:435--464, 2016.
+\bibitem{lucas1976} R.~E. Lucas. Econometric policy evaluation: A critique. \emph{Carnegie-Rochester Conference Series on Public Policy}, 1:19--46, 1976.
+\bibitem{rudder2010} C.~Rudder. The big lies people tell in online dating. \emph{OkTrends} (OkCupid), 2010.
+\bibitem{saez2010} E.~Saez. Do taxpayers bunch at kink points? \emph{American Economic Journal: Economic Policy}, 2(3):180--212, 2010.
+\bibitem{spence1973} M.~Spence. Job market signaling. \emph{Quarterly Journal of Economics}, 87(3):355--374, 1973.
+\bibitem{stulp2013} G.~Stulp, A.~P. Buunk, and T.~V. Pollet. Women want taller men more than men want shorter women. \emph{Personality and Individual Differences}, 54(8):877--883, 2013.
+\bibitem{taylor1993} J.~B. Taylor. Discretion versus policy rules in practice. \emph{Carnegie-Rochester Conference Series on Public Policy}, 39:195--214, 1993.
+\end{thebibliography}
+
+\end{document}
